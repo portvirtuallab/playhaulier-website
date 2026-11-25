@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Play Haulier — multimodal freight services of the Port Virtual Lab community. Groupage, full loads and distribution between the ports of Spain, France and Italy. A simulated carrier used in Escola Europea training programmes.">
+<meta name="robots" content="index,follow">
+<title>Play Haulier · Multimodal freight services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@900&display=swap">
+<style>
+/* Layout: PVL.ONE chrome (white + panel bands, navy Sora headings, blue eyebrows)
+   with Play Haulier's lime/navy/teal only inside carrier components. */
+:root{
+  /* PVL.ONE frame — from the Port Virtual Lab design system */
+  --navy:#0B2D63; --blue:#164194; --cyan:#009FE3; --amber:#F9B233;
+  --ink:#10233D; --muted:#65758A; --line:#DFE7EF; --panel:#F5F8FB; --white:#fff;
+  --on-navy:#DCE6F5; --on-navy-muted:#C9D6EA; --import-end:#445FA8;
+  /* Play Haulier — carrier identity */
+  --h-lime:#C9E465; --h-navy:#1A2C80; --h-teal:#226E93; --h-teal-dark:#1E6C93;
+  /* logo cargo blocks, decorative only */
+  --b1:#1556A4; --b2:#00AEEF; --b3:#C13C96; --b4:#7DC242; --b5:#F5782B;
+  --r-sm:12px; --r-md:20px; --r-lg:28px;
+  --shadow-card:0 2px 10px rgba(11,45,99,.06);
+  --shadow-raised:0 16px 40px rgba(11,45,99,.18);
+  --display:"Sora","Inter",Arial,sans-serif;
+  --text:"Inter",Arial,sans-serif;
+  --wordmark:"Nunito","Inter",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--text);font-size:15px;line-height:23px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);color:var(--navy);margin:0;text-wrap:balance;letter-spacing:-.035em}
+p{margin:0}
+a{color:var(--blue)}
+img{max-width:100%}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:56px}
+.band.tight{padding-block:40px}
+.panel{background:var(--panel)}
+.eyebrow{font-size:12px;line-height:16px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--blue)}
+.h2{font-size:32px;line-height:36px;font-weight:700}
+.h3{font-size:18px;line-height:22px;font-weight:700;letter-spacing:-.02em}
+.lead{font-size:17px;line-height:27px;color:var(--ink);max-width:66ch}
+.muted{color:var(--muted)}
+.caption{font-size:12px;line-height:16px;font-weight:500;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+
+/* ---- simulation bar ---- */
+.simbar{background:var(--navy);color:var(--on-navy-muted);font-size:12px;line-height:16px;font-weight:600;padding-block:8px}
+.simbar .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+.simbar a{color:var(--cyan);font-weight:700;text-decoration:none}
+.simbar a:hover{text-decoration:underline}
+
+/* ---- header ---- */
+.top{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:1px solid var(--line)}
+.toprow{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
+.brand-tile{width:46px;height:46px;border-radius:var(--r-sm);flex:0 0 auto;
+  background-image:url("assets/brands/play-haulier/logo-haulier-services.png");background-repeat:no-repeat;
+  background-size:85px 68px;background-position:-20px -2px;background-color:var(--h-lime)}
+.brand-name{display:flex;flex-direction:column;line-height:1.1}
+.brand-name b{font-family:var(--wordmark);font-weight:900;font-size:21px;color:var(--h-navy);letter-spacing:-.01em}
+.brand-name small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:var(--panel);color:var(--navy)}
+.nav a.on{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--text);font-size:13px;font-weight:700;
+  border-radius:var(--r-sm);padding:12px 20px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--h-teal-dark);color:#fff}
+.btn.primary:hover{background:#17587a}
+.btn.secondary{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--blue)}
+.btn.sm{padding:9px 14px;font-size:12.5px}
+.burger{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);width:42px;height:42px;cursor:pointer;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px}
+
+/* ---- hero ---- */
+.hero{background:var(--h-lime);position:relative;overflow:hidden}
+.hero .wrap{padding-top:56px;padding-bottom:56px;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:52px;line-height:54px;font-weight:700;letter-spacing:-.045em;color:var(--h-navy)}
+.hero .eyebrow{color:var(--h-navy);opacity:.75}
+.hero p{color:var(--h-navy);max-width:54ch;font-size:16px;line-height:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.hero-logo{justify-self:center;width:100%;max-width:300px;border-radius:var(--r-md);display:block}
+.blockstrip{display:flex;height:6px}
+.blockstrip i{flex:1}
+.blockstrip i:nth-child(1){background:var(--b1)}
+.blockstrip i:nth-child(2){background:var(--b2)}
+.blockstrip i:nth-child(3){background:var(--b3)}
+.blockstrip i:nth-child(4){background:var(--b4)}
+.blockstrip i:nth-child(5){background:var(--b5)}
+
+/* ---- grids & cards ---- */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:24px;min-width:0;
+  display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-card)}
+.card.flat{box-shadow:none;background:var(--panel);border-color:transparent}
+.card .code{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;color:var(--blue)}
+.haulier-card{border-top:0;position:relative;padding-top:26px}
+.haulier-card .blockstrip{position:absolute;inset:0 0 auto;border-radius:var(--r-md) var(--r-md) 0 0;overflow:hidden}
+.haulier-card .h3{color:var(--h-navy)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fig{display:flex;flex-direction:column;gap:2px}
+.fig b{font-family:var(--display);font-size:40px;line-height:42px;font-weight:700;letter-spacing:-.045em;color:var(--navy);font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;font-weight:600;color:var(--muted)}
+.deep{background:linear-gradient(145deg,var(--navy),var(--blue));color:var(--on-navy)}
+.deep h2,.deep h3{color:#fff}
+.deep .eyebrow{color:var(--cyan)}
+.import-card{background:linear-gradient(135deg,var(--blue),var(--import-end));color:var(--on-navy);border:0}
+.import-card h3{color:#fff}
+
+/* ---- tables ---- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---- route lines ---- */
+.routebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.routebar .stop{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.routebar .stop.first{background:var(--h-lime);border-color:var(--h-lime);color:var(--h-navy)}
+.routebar .arrow{color:var(--muted)}
+.routebar .km{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ---- sub nav ---- */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.subnav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--navy);background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.subnav a:hover{border-color:var(--blue)}
+.subnav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ---- notes & placeholders ---- */
+.note{display:flex;gap:12px;align-items:flex-start;background:#FFF3DE;border-radius:var(--r-sm);padding:14px 16px;font-size:13.5px;line-height:21px;color:#8A5D00}
+.note b{color:#6b4800}
+.pending{border:1px dashed var(--line);border-radius:var(--r-md);padding:28px;background:var(--panel);text-align:center;color:var(--muted);font-size:14px}
+.pending b{display:block;font-family:var(--display);color:var(--navy);font-size:16px;margin-bottom:4px}
+
+/* ---- form ---- */
+form.order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--navy);min-width:0}
+input,select,textarea{font-family:var(--text);font-size:14px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:var(--r-sm);background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+.full{grid-column:1/-1}
+.okmsg{grid-column:1/-1;background:#E8F6EE;color:#12693F;border-radius:var(--r-sm);padding:14px 16px;font-size:13.5px;font-weight:600}
+
+/* ---- footer ---- */
+.foot{background:var(--navy);color:var(--on-navy);padding-block:40px;font-size:13.5px;line-height:21px}
+.foot h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--text);font-weight:800;margin-bottom:10px}
+.foot a{color:var(--on-navy);text-decoration:none;display:block;padding:3px 0}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+.foot .legal{border-top:1px solid rgba(220,230,245,.2);margin-top:28px;padding-top:20px;font-size:12px;line-height:18px;color:var(--on-navy-muted)}
+.partners{display:flex;flex-wrap:wrap;gap:10px}
+.partners span{border:1px dashed rgba(220,230,245,.35);border-radius:var(--r-sm);padding:10px 16px;font-size:12px;font-weight:600;color:var(--on-navy-muted)}
+
+.view[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .hero h1{font-size:38px;line-height:42px}
+  .hero-logo{max-width:220px;justify-self:start}
+  .g3,.g4,.figs,.foot-grid,form.order{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;gap:2px;padding-bottom:10px}
+  .nav.open{display:flex}
+  .nav a{padding:11px 12px;border-radius:var(--r-sm)}
+  .burger{display:flex}
+  .top .btn.primary{display:none}
+  .h2{font-size:26px;line-height:30px}
+}
+@media (max-width:560px){
+  .g2,.g3,.g4,.figs,.foot-grid,form.order{grid-template-columns:1fr}
+  .band{padding-block:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="simbar">
+  <div class="wrap">
+    <span>Training simulation · Play Haulier is a fictitious carrier of the Port Virtual Lab community.</span>
+    <a href="https://portvirtuallab.github.io/pvl-cargoflow/">Open the CargoFlow lab →</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap toprow">
+    <a class="brand" href="#home">
+      <span class="brand-tile" role="img" aria-label="Play Haulier logo"></span>
+      <span class="brand-name"><b>Play Haulier</b><small>Powered by PVL.ONE</small></span>
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#company">Company</a>
+      <a href="#services">Services</a>
+      <a href="#equipments">Equipments</a>
+      <a href="#calculator">Haulier Calculator</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#order">Place an order</a>
+    </nav>
+    <a class="btn primary sm" href="#calculator">Request a quote →</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= HOME ======================= -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">Multimodal freight services</span>
+        <h1>Transport, logistic and distribution across the Mediterranean.</h1>
+        <p>Play Haulier moves groupage and full loads between the ports and industrial areas of Spain, France and Italy, and connects them to sea, air and rail through long-term partners. One logistics partner, all the documentation, direct contact with the carriers.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#calculator">Request a quote →</a>
+          <a class="btn secondary" href="#services">See our services</a>
+        </div>
+      </div>
+      <img class="hero-logo" src="assets/brands/play-haulier/logo-haulier-services.png" alt="Play Haulier — Haulier Services, the haulier digital game">
+    </div>
+    <div class="blockstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="band wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What we do</span>
+      <h2 class="h2">Three services, one operation</h2>
+    </div>
+    <div class="grid g3">
+      <article class="card haulier-card">
+        <div class="blockstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="code">TRANSPORT</span>
+        <h3 class="h3">Transport</h3>
+        <p>Groupage from one pallet and full truck loads on five daily corridors, with CMR and cross-border experience through Irun, La Jonquera and Ventimiglia.</p>
+        <a class="caption" href="#transport" style="color:var(--h-teal-dark);font-weight:700;text-decoration:none">Transport →</a>
+      </article>
+      <article class="card haulier-card">
+        <div class="blockstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="code">LOGISTIC</span>
+        <h3 class="h3">Logistic</h3>
+        <p>Warehousing, consolidation and deconsolidation at our own facilities, bonded storage for goods under suspended excise, and the paperwork that goes with them.</p>
+        <a class="caption" href="#logistic" style="color:var(--h-teal-dark);font-weight:700;text-decoration:none">Logistic →</a>
+      </article>
+      <article class="card haulier-card">
+        <div class="blockstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="code">DISTRIBUTION</span>
+        <h3 class="h3">Distribution</h3>
+        <p>First and last mile with rigid trucks around ports, logistics parks and city centres, including controlled-temperature goods and timed deliveries.</p>
+        <a class="caption" href="#distribution" style="color:var(--h-teal-dark);font-weight:700;text-decoration:none">Distribution →</a>
+      </article>
+    </div>
+  </div>
+
+  <div class="band panel">
+    <div class="wrap">
+      <div class="grid g2" style="gap:40px;align-items:start">
+        <div class="stack">
+          <span class="eyebrow">Your sole logistics partner</span>
+          <h2 class="h2">One provider instead of five</h2>
+          <p class="lead">Working with more than one logistics provider is a headache that no business needs. As a Mediterranean-based company, Play Haulier can act as your sole logistics partner, taking care of all the necessary documentation and liaising directly with shipping lines, air carriers and rail freight operators, on top of our own network of road hauliers.</p>
+        </div>
+        <div class="stack">
+          <p class="lead">From project and fourth-party logistics (4PL) to in-house management of your transport network, we offer a dedicated service tailored to your requirements. Whatever the size and weight of your load, our team knows the best way to move it and has access to the vehicles to carry it.</p>
+          <div class="routebar" style="margin-top:8px">
+            <span class="stop first">Barcelona</span><span class="arrow">→</span>
+            <span class="stop">Montpellier</span><span class="arrow">→</span>
+            <span class="stop">Marseille</span><span class="arrow">→</span>
+            <span class="stop">Genova</span><span class="arrow">→</span>
+            <span class="stop">Milano</span>
+            <span class="km">1,010 km</span>
+          </div>
+          <p class="caption">One of five scheduled corridors. See them all under Transport.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tight wrap">
+    <div class="figs">
+      <div class="fig"><b>5</b><span>daily corridors</span></div>
+      <div class="fig"><b>24 t</b><span>payload per trailer</span></div>
+      <div class="fig"><b>33</b><span>Euro pallets per truck</span></div>
+      <div class="fig"><b>8</b><span>port cities</span></div>
+    </div>
+    <p class="caption" style="margin-top:14px">Service figures of the simulated carrier, from the CargoFlow route and fleet data.</p>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Our partners &amp; customers</span>
+        <h2 class="h2">Part of the PVL port community</h2>
+      </div>
+      <p style="max-width:66ch">Play Haulier works alongside the other simulated companies of Port Virtual Lab: SDG Lines for sea freight, SDG Airlines for air freight and SDG Railway for rail, coordinated by the Play Forwarding delegations at each training centre.</p>
+      <div class="partners" style="margin-top:24px">
+        <span>SDG Lines</span><span>SDG Airlines</span><span>SDG Railway</span><span>Play Forwarding</span><span>Play TT Circle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COMPANY ======================= -->
+<section class="view" id="v-company" hidden>
+  <div class="band wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Company</span>
+      <h2 class="h2">About us</h2>
+    </div>
+    <div class="subnav">
+      <a href="#company" class="on">Overview</a><a href="#location">Location</a><a href="#data-reports">Data &amp; Reports</a><a href="#quality">Quality / Sustainability</a>
+    </div>
+    <div class="grid g2" style="gap:40px;align-items:start">
+      <div class="stack">
+        <p class="lead">Today we can satisfy our customers by giving them the best solution for any problem in the logistics and transport branch. Our services are directed to customers looking for an inland transport service that does its job seriously, with passion, and is always on call. We work on route transport distribution of goods, groupage, full trucks, logistics services, deposit of goods and intermodal transport.</p>
+        <p class="lead">Passion and dedication to our job, combined with the capacity of our professional employees, let us expand our business into an intercontinental scenery.</p>
+      </div>
+      <div class="stack">
+        <p class="lead">Our main job is moving containers after they arrive at the port. We run different routes every day for national transport; international transport takes two or more days. Play Haulier offers a personalised solution for every load, from raw material to goods at controlled temperature, carried with different types of vehicles and semi-trailers, from combined to intermodal.</p>
+        <p class="lead">We manage the transport of food, fruit and vegetables, horticultural and pharmaceutical products on national and European markets. Vehicles for sensitive goods have one job above all: keeping the cold chain intact at every stage of the trip.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band tight panel">
+    <div class="wrap grid g4">
+      <div class="card flat"><span class="code">FLEET</span><h3 class="h3">4 equipment types</h3><p class="caption">Tautliner, mega trailer, 40' high cube on chassis and 18 t rigid.</p></div>
+      <div class="card flat"><span class="code">NETWORK</span><h3 class="h3">8 port cities</h3><p class="caption">A warehouse and a distribution centre in each one.</p></div>
+      <div class="card flat"><span class="code">DOCS</span><h3 class="h3">CMR &amp; customs</h3><p class="caption">Transport documents, excise management and customs operations.</p></div>
+      <div class="card flat"><span class="code">MODES</span><h3 class="h3">Multimodal</h3><p class="caption">Sea, air and rail through long-term partners.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-location" hidden>
+  <div class="band wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Company</span>
+      <h2 class="h2">Location</h2>
+    </div>
+    <div class="subnav">
+      <a href="#company">Overview</a><a href="#location" class="on">Location</a><a href="#data-reports">Data &amp; Reports</a><a href="#quality">Quality / Sustainability</a>
+    </div>
+    <div class="grid g2" style="gap:40px;align-items:start">
+      <div class="stack">
+        <p class="lead">Our business started in Barcelona and, as the company developed, it kept expanding. In each city of the port community we have a warehouse and a distribution centre. In our offices we also prepare and organise all the documentation a shipment needs.</p>
+        <p class="lead">Play Haulier wants to offer customers a 360° service: not only goods handling, but also excise management and customs operations. We take goods travelling under suspended excise into our warehouse, which frees the buyer from the constraints of the various authorisations.</p>
+        <p class="lead">Play Haulier guarantees specialised staff who support customers every day with the many problems that national and international shipments bring.</p>
+      </div>
+      <div class="stack">
+        <h3 class="h3">Where we are based</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>City</th><th>Country</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td>Barcelona</td><td>Spain</td><td>Head office · hub</td></tr>
+              <tr><td>Valencia</td><td>Spain</td><td>Warehouse · distribution</td></tr>
+              <tr><td>Marseille</td><td>France</td><td>Warehouse · distribution</td></tr>
+              <tr><td>Civitavecchia</td><td>Italy</td><td>Warehouse · distribution</td></tr>
+              <tr><td>Rades</td><td>Tunisia</td><td>Agent · distribution</td></tr>
+              <tr><td>Damietta</td><td>Egypt</td><td>Agent · distribution</td></tr>
+              <tr><td>Aqaba</td><td>Jordan</td><td>Agent · distribution</td></tr>
+              <tr><td>Beirut</td><td>Lebanon</td><td>Agent · distribution</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-data-reports" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Company</span><h2 class="h2">Data &amp; Reports</h2></div>
+    <div class="subnav">
+      <a href="#company">Overview</a><a href="#location">Location</a><a href="#data-reports" class="on">Data &amp; Reports</a><a href="#quality">Quality / Sustainability</a>
+    </div>
+    <div class="pending"><b>Content pending from Escola Europea</b>This page exists in the current site. Send the figures and report files and they go in here, in the same layout as the fleet and corridor tables.</div>
+  </div>
+</section>
+
+<section class="view" id="v-quality" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Company</span><h2 class="h2">Quality / Sustainability</h2></div>
+    <div class="subnav">
+      <a href="#company">Overview</a><a href="#location">Location</a><a href="#data-reports">Data &amp; Reports</a><a href="#quality" class="on">Quality / Sustainability</a>
+    </div>
+    <div class="pending"><b>Content pending from Escola Europea</b>Suggested: the quality policy, the emissions figures per corridor and the modal-shift argument that the PVL programmes already teach.</div>
+  </div>
+</section>
+
+<!-- ======================= SERVICES ======================= -->
+<section class="view" id="v-services" hidden>
+  <div class="band wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Services</span>
+      <h2 class="h2">Road services built around your cargo</h2>
+    </div>
+    <div class="subnav">
+      <a href="#services" class="on">All services</a><a href="#transport">Transport</a><a href="#logistic">Logistic</a><a href="#distribution">Distribution</a>
+    </div>
+    <p class="lead" style="margin-bottom:28px">At Play Haulier we pride ourselves on finding a solution to any logistics problem, which is why we offer a full multimodal service. With long-term partners in sea, air and rail freight, we have the relationships and the expertise to take on contracts involving more than one mode of transport, whatever the origin or destination.</p>
+    <div class="grid g3">
+      <article class="card"><span class="code">LTL</span><h3 class="h3">Groupage (LTL)</h3><p>From one pallet. Shared trailer, scheduled departures, collection and delivery by local partners. Priced on chargeable weight.</p></article>
+      <article class="card"><span class="code">FTL</span><h3 class="h3">Full truck (FTL)</h3><p>A 13.6 m trailer only for you, direct from loading to delivery, priced per kilometre with a minimum per trip.</p></article>
+      <article class="card"><span class="code">X-B</span><h3 class="h3">Cross-border</h3><p>Daily linehauls Spain · France · Italy through Irun, La Jonquera and Ventimiglia, with CMR and ADR know-how.</p></article>
+      <article class="card"><span class="code">WHS</span><h3 class="h3">Warehousing</h3><p>Consolidation, deconsolidation and deposit of goods, including bonded storage under suspended excise.</p></article>
+      <article class="card"><span class="code">DIS</span><h3 class="h3">Collection &amp; distribution</h3><p>Rigid trucks for first and last mile around ports, logistics parks and city centres.</p></article>
+      <article class="card import-card"><span class="code" style="color:var(--cyan)">MULTI</span><h3 class="h3">Multimodal</h3><p>Road pre-carriage and on-carriage around a sea, air or rail main leg, with a single contact and one set of documents.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-transport" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Services</span><h2 class="h2">Transport</h2></div>
+    <div class="subnav">
+      <a href="#services">All services</a><a href="#transport" class="on">Transport</a><a href="#logistic">Logistic</a><a href="#distribution">Distribution</a>
+    </div>
+    <p class="lead" style="margin-bottom:28px">Scheduled groupage and full loads on five corridors out of the PVL ports. Every corridor has fixed stops, so you know the transit time before you book.</p>
+    <div class="stack" style="gap:14px">
+      <div class="routebar"><span class="stop first">Barcelona</span><span class="arrow">→</span><span class="stop">Montpellier</span><span class="arrow">→</span><span class="stop">Marseille</span><span class="arrow">→</span><span class="stop">Genova</span><span class="arrow">→</span><span class="stop">Milano</span><span class="km">1,010 km</span></div>
+      <div class="routebar"><span class="stop first">Irun</span><span class="arrow">→</span><span class="stop">Bordeaux</span><span class="arrow">→</span><span class="stop">Poitiers</span><span class="arrow">→</span><span class="stop">Tours</span><span class="arrow">→</span><span class="stop">Paris</span><span class="km">810 km</span></div>
+      <div class="routebar"><span class="stop first">Algeciras</span><span class="arrow">→</span><span class="stop">Sevilla</span><span class="arrow">→</span><span class="stop">Córdoba</span><span class="arrow">→</span><span class="stop">Jaén</span><span class="arrow">→</span><span class="stop">Madrid</span><span class="km">660 km</span></div>
+      <div class="routebar"><span class="stop first">Valencia</span><span class="arrow">→</span><span class="stop">Tarragona</span><span class="arrow">→</span><span class="stop">Perpignan</span><span class="arrow">→</span><span class="stop">Montpellier</span><span class="arrow">→</span><span class="stop">Lyon</span><span class="km">980 km</span></div>
+      <div class="routebar"><span class="stop first">Napoli</span><span class="arrow">→</span><span class="stop">Roma</span><span class="arrow">→</span><span class="stop">Firenze</span><span class="arrow">→</span><span class="stop">Bologna</span><span class="arrow">→</span><span class="stop">Milano</span><span class="km">770 km</span></div>
+    </div>
+    <div class="sec-head" style="margin-top:48px"><span class="eyebrow">Transparent pricing</span><h2 class="h2">How we price groupage</h2></div>
+    <p class="lead" style="margin-bottom:24px">Space on a truck is limited by floor, by volume and by weight. We compare the three and charge the highest: the chargeable weight.</p>
+    <div class="grid g3">
+      <article class="card flat"><h3 class="h3">Loading metres</h3><p>A non-stacked Euro pallet uses 0.4 m of floor length, an industrial pallet 0.5 m. One loading metre counts as 1,800 kg.</p></article>
+      <article class="card flat"><h3 class="h3">Volume</h3><p>Width × length × height × pallets. One cubic metre counts as 333 kg. Light, bulky goods pay by volume.</p></article>
+      <article class="card flat"><h3 class="h3">Gross weight</h3><p>Goods, packaging and pallet on the scale. Heavy, compact goods pay by weight.</p></article>
+    </div>
+    <div class="tbl-wrap" style="margin-top:24px">
+      <table>
+        <thead><tr><th>Charge</th><th class="num">≤ 3,000 kg</th><th class="num">≤ 10,000 kg</th><th class="num">&gt; 10,000 kg</th><th class="num">Minimum</th></tr></thead>
+        <tbody>
+          <tr><td>Linehaul, terminal to terminal</td><td class="num">0.070 €/kg</td><td class="num">0.060 €/kg</td><td class="num">0.055 €/kg</td><td class="num">10 €</td></tr>
+          <tr><td>Collection or delivery</td><td class="num">0.150 €/kg</td><td class="num">0.120 €/kg</td><td class="num">0.100 €/kg</td><td class="num">20 €</td></tr>
+          <tr><td>Full truck load</td><td class="num" colspan="3">1.55 €/km</td><td class="num">450 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption" style="margin-top:12px">Bands are not progressive: the band rate applies to every kilogram. Prices exclude VAT.</p>
+  </div>
+</section>
+
+<section class="view" id="v-logistic" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Services</span><h2 class="h2">Logistic</h2></div>
+    <div class="subnav">
+      <a href="#services">All services</a><a href="#transport">Transport</a><a href="#logistic" class="on">Logistic</a><a href="#distribution">Distribution</a>
+    </div>
+    <div class="grid g2" style="gap:40px;align-items:start">
+      <div class="stack">
+        <p class="lead">A groupage network lives in its warehouses. In each city of the port community we receive, measure, label and group consignments by destination, so the linehaul leaves full and in the right loading order.</p>
+        <p class="lead">We also hold goods for you: deposit of goods, bonded storage and goods travelling under suspended excise, which we receive in our warehouse so the buyer is free of the constraints that the various authorisations impose.</p>
+      </div>
+      <div class="grid" style="gap:16px">
+        <article class="card"><span class="code">01</span><h3 class="h3">Receiving and measuring</h3><p>Every consignment is weighed and measured on arrival. The chargeable weight on the invoice is the one measured at the hub, not the one declared.</p></article>
+        <article class="card"><span class="code">02</span><h3 class="h3">Consolidation</h3><p>Consignments are grouped by destination and loaded in reverse delivery order, so no stop has to be unloaded twice.</p></article>
+        <article class="card"><span class="code">03</span><h3 class="h3">Deconsolidation</h3><p>At destination the agent breaks the unit down and takes each consignment into its own distribution round.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-distribution" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Services</span><h2 class="h2">Distribution</h2></div>
+    <div class="subnav">
+      <a href="#services">All services</a><a href="#transport">Transport</a><a href="#logistic">Logistic</a><a href="#distribution" class="on">Distribution</a>
+    </div>
+    <div class="grid g2" style="gap:40px;align-items:start">
+      <div class="stack">
+        <p class="lead">First and last mile around ports, logistics parks and city centres, with 18 t rigid trucks that reach where a 13.6 m trailer cannot. Collection in the origin area, delivery in the destination area, both priced separately from the linehaul.</p>
+        <p class="lead">For sensitive goods the vehicle has one job above all: keeping the cold chain intact at every stage. We carry food, fruit and vegetables, horticultural and pharmaceutical products on national and European markets.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card flat"><h3 class="h3">18 t rigid</h3><p class="caption">7.2 × 2.45 × 2.50 m · 18 Euro pallets · 9.5 t payload.</p></article>
+        <article class="card flat"><h3 class="h3">Timed delivery</h3><p class="caption">Fixed windows for city centres and retail platforms.</p></article>
+        <article class="card flat"><h3 class="h3">Controlled temperature</h3><p class="caption">Cold chain from the warehouse to the consignee.</p></article>
+        <article class="card flat"><h3 class="h3">Port drayage</h3><p class="caption">Containers moved from the terminal to the warehouse and back.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EQUIPMENTS ======================= -->
+<section class="view" id="v-equipments" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Equipments</span><h2 class="h2">The right equipment for each load</h2></div>
+    <div class="subnav">
+      <a href="#equipments" class="on">Overview</a><a href="#containers">Containers</a><a href="#our-fleet">Our Fleet</a>
+    </div>
+    <p class="lead" style="margin-bottom:28px">Our transport solution is a combination of variables: the typology of the goods defines the transport regime and the vehicle used. Always check three limits before you book: floor positions, payload and internal height.</p>
+    <div class="grid g2">
+      <article class="card haulier-card">
+        <div class="blockstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h3 class="h3">Our fleet</h3><p>Four equipment types for road: curtainsider, mega trailer, 40' high cube on chassis and 18 t rigid.</p>
+        <a class="caption" href="#our-fleet" style="color:var(--h-teal-dark);font-weight:700;text-decoration:none">See the fleet table →</a>
+      </article>
+      <article class="card haulier-card">
+        <div class="blockstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h3 class="h3">Containers</h3><p>Standard ISO containers and the special equipment that adapts to the goods or the mode of transport.</p>
+        <a class="caption" href="#containers" style="color:var(--h-teal-dark);font-weight:700;text-decoration:none">See container types →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-our-fleet" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Equipments</span><h2 class="h2">Our Fleet</h2></div>
+    <div class="subnav">
+      <a href="#equipments">Overview</a><a href="#containers">Containers</a><a href="#our-fleet" class="on">Our Fleet</a>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Equipment</th><th class="num">Internal L × W × H</th><th class="num">Euro / ISO pallets</th><th class="num">Payload</th></tr></thead>
+        <tbody>
+          <tr><td>Tautliner (curtainsider)</td><td class="num">13.60 × 2.48 × 2.65 m</td><td class="num">33 / 26</td><td class="num">24.0 t</td></tr>
+          <tr><td>Mega trailer</td><td class="num">13.60 × 2.48 × 3.00 m</td><td class="num">33 / 26</td><td class="num">23.5 t</td></tr>
+          <tr><td>40' high cube on chassis</td><td class="num">12.03 × 2.35 × 2.69 m</td><td class="num">25 / 21</td><td class="num">26.5 t</td></tr>
+          <tr><td>Rigid truck 18 t</td><td class="num">7.20 × 2.45 × 2.50 m</td><td class="num">18 / 14</td><td class="num">9.5 t</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption" style="margin-top:12px">A 40' container is narrower and shorter than a trailer, so it takes 21 industrial pallets instead of 26. Road weight limits apply on top of the payload.</p>
+  </div>
+</section>
+
+<section class="view" id="v-containers" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Equipments</span><h2 class="h2">Containers</h2></div>
+    <div class="subnav">
+      <a href="#equipments">Overview</a><a href="#containers" class="on">Containers</a><a href="#our-fleet">Our Fleet</a>
+    </div>
+    <p class="lead" style="margin-bottom:28px">Intermodal containers are built for freight transport across different modes — ship, rail and truck — without unloading and reloading the cargo. Up to 95% of them comply with ISO standards and can officially be called ISO containers.</p>
+    <h3 class="h3" style="margin-bottom:14px">Standard equipment</h3>
+    <div class="grid g4">
+      <article class="card flat"><h3 class="h3">General Purpose 20'</h3><p class="caption">Dry cargo, the reference unit for heavy goods.</p></article>
+      <article class="card flat"><h3 class="h3">General Purpose 40'</h3><p class="caption">Dry cargo, twice the floor, same door height.</p></article>
+      <article class="card flat"><h3 class="h3">High Cube 40'</h3><p class="caption">One foot taller: volume rather than weight.</p></article>
+      <article class="card flat"><h3 class="h3">High Cube 45'</h3><p class="caption">The longest unit in intermodal service.</p></article>
+    </div>
+    <h3 class="h3" style="margin:36px 0 14px">Special equipment</h3>
+    <div class="grid g3">
+      <article class="card"><h3 class="h3">Open Top</h3><p>20', 40' and 40' high cube. Loaded from above by crane when the goods will not pass the door.</p></article>
+      <article class="card"><h3 class="h3">Flat Rack</h3><p>20' and 40'. No sides and no roof, for out-of-gauge and project cargo.</p></article>
+      <article class="card"><h3 class="h3">Reefer</h3><p>20', 40' and 40' high cube. Controlled temperature from loading to delivery.</p></article>
+      <article class="card"><h3 class="h3">Tank</h3><p>20' and 40'. Liquids in bulk, food grade and chemical.</p></article>
+    </div>
+    <div class="note" style="margin-top:28px"><span>⚠</span><div><b>Image credits to carry over.</b> The current page credits marineinsight.com, cnc-line.com and multitank.es for the equipment photos. Those credits must stay with the images when they are moved here.</div></div>
+  </div>
+</section>
+
+<!-- ======================= CALCULATOR ======================= -->
+<section class="view" id="v-calculator" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Haulier Calculator</span><h2 class="h2">Request a quote from Play Haulier</h2></div>
+    <p class="lead" style="margin-bottom:28px">Add your consignments and get the price now. The quotation is saved in the course database and arrives by email with a reference you can track, with the trainer in copy.</p>
+    <div class="grid g2" style="align-items:start">
+      <article class="card haulier-card">
+        <div class="blockstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h3 class="h3">Open the quote desk</h3>
+        <p>The calculator runs in CargoFlow: pick a corridor, add consignments, see which of the three weights rules each one, and send the request.</p>
+        <p><a class="btn primary" href="https://portvirtuallab.github.io/pvl-cargoflow/playhaulier.html#quote">Open the quote desk →</a></p>
+      </article>
+      <article class="card">
+        <h3 class="h3">What you need</h3>
+        <ul style="margin:0;padding-left:20px;color:var(--ink)">
+          <li>Corridor and destination stop</li>
+          <li>Number and type of pallets (Euro, industrial or custom)</li>
+          <li>Height and gross weight per consignment</li>
+          <li>Whether the goods can be stacked</li>
+          <li>Whether you need collection, delivery or both</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SIMULATION ======================= -->
+<section class="view" id="v-simulation" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Simulation</span><h2 class="h2">Run the traffic office yourself</h2></div>
+    <p class="lead" style="margin-bottom:28px">Play Haulier is the carrier that Play Forwarding subcontracts in the Port Virtual Lab programmes. CargoFlow is where students do the work: price the consignments, load the trailer, plan the trip inside the driving-time rules, issue the CMR and invoice the customer.</p>
+    <div class="grid g3">
+      <article class="card flat"><span class="code">ACADEMY</span><h3 class="h3">10 units</h3><p class="caption">From chargeable weight to VAT on transport services, each with a worked example and a quick check.</p></article>
+      <article class="card flat"><span class="code">MISSIONS</span><h3 class="h3">8 scored missions</h3><p class="caption">Unload without restowing, save the drive axle, promise a real ETA, invoice it right.</p></article>
+      <article class="card flat"><span class="code">ERP</span><h3 class="h3">Click &amp; Cargo</h3><p class="caption">Eight activities that move the same operation into the ERP: offer, shipment, CMR, invoices, incidents.</p></article>
+    </div>
+    <p style="margin-top:28px"><a class="btn secondary" href="https://portvirtuallab.github.io/pvl-cargoflow/">Open the CargoFlow lab →</a></p>
+  </div>
+</section>
+
+<!-- ======================= PLACE AN ORDER ======================= -->
+<section class="view" id="v-order" hidden>
+  <div class="band wrap">
+    <div class="sec-head"><span class="eyebrow">Place an order</span><h2 class="h2">Book with Play Haulier</h2></div>
+    <p class="lead" style="margin-bottom:28px">Already have a quotation reference? Confirm the booking here and we will come back with the collection date and the trip number.</p>
+    <form class="order" id="order-form" novalidate>
+      <label for="o-ref">Quotation reference<input id="o-ref" name="ref" placeholder="PH-2026-00148" autocomplete="off"></label>
+      <label for="o-company">Company<input id="o-company" name="company" placeholder="Cava Penedès" autocomplete="organization"></label>
+      <label for="o-contact">Contact<input id="o-contact" name="contact" placeholder="Name and surname" autocomplete="name"></label>
+      <label for="o-email">Email<input id="o-email" name="email" type="email" placeholder="traffic@example.com" autocomplete="email"></label>
+      <label for="o-corridor">Corridor<select id="o-corridor" name="corridor">
+        <option>Barcelona → Milano</option><option>Irun → Paris</option><option>Algeciras → Madrid</option><option>Valencia → Lyon</option><option>Napoli → Milano</option>
+      </select></label>
+      <label for="o-service">Service<select id="o-service" name="service">
+        <option>Groupage (LTL)</option><option>Full truck (FTL)</option><option>Collection only</option><option>Distribution only</option>
+      </select></label>
+      <label for="o-date">Collection date<input id="o-date" name="date" type="date"></label>
+      <label for="o-incoterm">Incoterm<select id="o-incoterm" name="incoterm">
+        <option>EXW</option><option>FCA</option><option>CPT</option><option selected>DAP</option><option>DDP</option>
+      </select></label>
+      <label class="full" for="o-notes">Goods and remarks<textarea id="o-notes" name="notes" rows="3" placeholder="6 Euro pallets, 1.6 m high, 250 kg each, not stackable"></textarea></label>
+      <div class="full"><button class="btn primary" type="submit">Send the booking →</button></div>
+    </form>
+    <div class="note" style="margin-top:24px"><span>⚠</span><div><b>Mock-up only.</b> This form does not send anything yet. In production it posts to the same Apps Script backend that already stores the quotations and sends the email.</div></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Play Haulier</h4>
+        <p style="color:var(--on-navy-muted)">Multimodal freight services of the Port Virtual Lab community. Transport, logistic and distribution around the Mediterranean.</p>
+      </div>
+      <div><h4>Company</h4><a href="#company">About us</a><a href="#location">Location</a><a href="#data-reports">Data &amp; Reports</a><a href="#quality">Quality / Sustainability</a></div>
+      <div><h4>Services</h4><a href="#transport">Transport</a><a href="#logistic">Logistic</a><a href="#distribution">Distribution</a><a href="#equipments">Equipments</a></div>
+      <div><h4>Operate</h4><a href="#calculator">Haulier Calculator</a><a href="#order">Place an order</a><a href="#simulation">Simulation</a><a href="https://portvirtuallab.github.io/pvl-cargoflow/">CargoFlow lab</a></div>
+    </div>
+    <div class="legal">
+      <p>This is a website managed by Escola Europea – Intermodal Transport to facilitate the training of students in the world of maritime transport and international trade. Play Haulier exists only in the virtual world. It does not offer real services and any resemblance to reality is purely coincidental. Escola Europea – Intermodal Transport declines all responsibility for any misuse of the information published.</p>
+      <p style="margin-top:10px">This site is part of a training programme based on simulated companies and operations. It has no commercial validity and does not imply any commitment on the part of the participating companies.</p>
+      <p style="margin-top:10px"><strong style="color:#fff">Powered by PVL.ONE</strong> · By Escola Europea – Intermodal Transport</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var VIEWS = ["home","company","location","data-reports","quality","services","transport","logistic","distribution","equipments","containers","our-fleet","calculator","simulation","order"];
+  var TOP = {home:"home",company:"company",location:"company","data-reports":"company",quality:"company",
+    services:"services",transport:"services",logistic:"services",distribution:"services",
+    equipments:"equipments",containers:"equipments","our-fleet":"equipments",
+    calculator:"calculator",simulation:"simulation",order:"order"};
+  var nav = document.getElementById("nav");
+  var burger = document.getElementById("burger");
+
+  function show(name){
+    if (VIEWS.indexOf(name) < 0) name = "home";
+    VIEWS.forEach(function(v){
+      var el = document.getElementById("v-" + v);
+      if (el) el.hidden = (v !== name);
+    });
+    var top = TOP[name];
+    [].forEach.call(nav.querySelectorAll("a"), function(a){
+      a.classList.toggle("on", a.getAttribute("href") === "#" + top);
+    });
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    document.title = name === "home" ? "Play Haulier" : "Play Haulier";
+  }
+  function current(){ return (location.hash || "#home").slice(1); }
+  function route(){ show(current()); window.scrollTo(0, 0); }
+
+  window.addEventListener("hashchange", route);
+  burger.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.getElementById("order-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (document.querySelector(".okmsg")) return;
+    var ok = document.createElement("div");
+    ok.className = "okmsg";
+    ok.textContent = "Mock-up: the booking would be sent to the operations database and confirmed by email.";
+    this.appendChild(ok);
+  });
+  show(current());
+})();
+</script>
+</body>
+</html>
