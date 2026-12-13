@@ -451,6 +451,8 @@ footer a:hover{text-decoration:underline}
 .mtog input{width:18px;height:18px;min-height:0;accent-color:var(--teal)}
 .ctabs button{transition:background .15s,border-color .15s,color .15s}
 .ctabs button:hover{border-color:var(--sky)}
+.pvlgo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:26px 0 8px}
+.pvlgo span{color:#cfd8f5;font-size:16px}
 </style>
 </head>
 <body>
@@ -744,6 +746,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="head"><h2>PVL Cargo Flow</h2><p style="color:#cfd8f5">How a shipment moves through the Port Virtual Lab companies.</p></div>
     <div class="flow" id="flow"></div>
+    <div class="pvlgo"><a class="btn lime big" href="https://portvirtuallab.github.io/pvl-cargoflow/#home" target="_blank" rel="noopener">Open PVL Cargo Flow ↗</a><span>Follow your cargo step by step through the Port Virtual Lab companies.</span></div>
     <div class="pvlcards">
       <a class="pc" href="https://sites.google.com/escolaeuropea.eu/pvl/home"><h3>Port Virtual Lab ↗</h3><span>The innovation living lab: a complete virtual logistics simulator for trade, logistics and transport.</span></a>
       <a class="pc" href="https://sites.google.com/escolaeuropea.eu/pvl/virtual-port-community"><h3>Virtual Port Community ↗</h3><span>Meet the simulated terminal, shipping line, railway and forwarder you work with.</span></a>
@@ -996,6 +999,7 @@ const D=[['Guides','Emissions guide','Formulas and calculator for the CO₂ of s
 ['Guides','Glossary','More than 30 transport and logistics terms explained.','WEB','#glossary'],
 ['Tools','Transport Cost Calculator','Containerised and loose cargo quotes with all surcharges.','APP','#calculator'],
 ['Tools','Dispatcher Pro v2','Serious game: assign every container to the right truck.','APP','https://portvirtuallab.github.io/dispatcher-pro-v2/'],
+['Tools','PVL Cargo Flow','Follow a shipment through the Port Virtual Lab companies.','APP','https://portvirtuallab.github.io/pvl-cargoflow/#home'],
 ['Tools','Port Virtual Lab','The logistics simulator and its virtual port community.','APP','https://sites.google.com/escolaeuropea.eu/pvl/home']];
 let dc='All';
 const chips=(el,list,cur,fn)=>{$(el).innerHTML=['All',...list].map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.c)}};
