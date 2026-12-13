@@ -2,11 +2,10 @@
 
 The public website of **Play Haulier**, the simulated road carrier of the
 [Port Virtual Lab](https://www.pvl.one) community, operated by Escola Europea –
-Intermodal Transport.
+Intermodal Transport. It is a training company: prices, fleet and documents are
+for teaching.
 
-It replaces the old Google Site at `sites.google.com/playpcs.com/playhaulier`,
-which could not carry the PVL.ONE visual identity (Google Sites allows no custom
-CSS or fonts).
+It replaces the old Google Site at `sites.google.com/playpcs.com/playhaulier`.
 
 **Live:** https://portvirtuallab.github.io/playhaulier-website/
 
@@ -16,101 +15,45 @@ One static page, no build step and no dependencies. Open `index.html` in a
 browser and it works.
 
 ```
-index.html                                  the whole site
-assets/brands/play-haulier/                 brand assets
-  logo-haulier-services.png                 the logo
+index.html     the whole site: HTML, CSS and JavaScript in one file
+img/           photos (hero, services, fleet)
+assets/        brand assets from the previous version
 ```
 
-The seven sections of the old site are kept as hash routes, so every page has a
-link a teacher can share:
+## Sections
 
-| Page | Link |
+Every section has a link a teacher can share:
+
+| Section | Link |
 |---|---|
-| Home | `#home` |
-| Company | `#company` · `#location` · `#data-reports` · `#quality` |
-| Services | `#services` · `#transport` · `#logistic` · `#distribution` |
-| Equipments | `#equipments` · `#containers` · `#our-fleet` |
-| Haulier Calculator | `#calculator` |
-| Simulation | `#simulation` |
-| Place an order | `#order` |
+| Services (transport, logistic, distribution) | `#services` |
+| Company and the map of quotable countries | `#company` |
+| Containers: 10 types, drawn to scale, Hapag-Lloyd data | `#equipment` |
+| Transport cost calculator (container, loose cargo, air) | `#calculator` |
+| Delivery simulator | `#simulator` |
+| News: DeCA and e-CMR, with a quiz | `#news` |
+| Resources: guides and tools | `#documents` |
+| PVL Cargo Flow | `#pvl` |
+| Fleet | `#fleet` |
+| Quality and sustainability: CO₂ formulas and calculator | `#emissions` |
+| Partners | `#partners` |
 
 ## Editing
 
-### Text
+All copy sits in `index.html`. Data that changes often lives in JavaScript
+arrays near the end of the file:
 
-All copy sits in `index.html` inside the matching `<section class="view" id="v-…">`.
-There is no CMS: edit the HTML, commit, and GitHub Pages republishes in under a
-minute.
+- `CF` country tariff factors, `EXC` / `EXL` extra charges, `AIR` air tariff
+  (calculator)
+- `C` container specifications
+- `D` resources (guides and tools)
+- `FL` fleet vehicles
+- `PR` default parameters of the emission formulas
 
-### Adding a page
+Commit to `main` and GitHub Pages republishes in about a minute.
 
-1. Add a `<section class="view" id="v-your-page" hidden>` block.
-2. Add `"your-page"` to the `VIEWS` array at the bottom of the file.
-3. Add `"your-page":"<top level item>"` to the `TOP` map, so the right menu item
-   lights up.
-4. Link to it with `href="#your-page"`.
+## Credits
 
-Use only ASCII letters, digits and hyphens in the id.
-
-### Colours and type
-
-Every colour is a CSS custom property in the `:root` block at the top of the
-`<style>`. Two groups, and they must not be mixed:
-
-- **PVL.ONE frame** (`--navy`, `--blue`, `--cyan`, `--amber`, `--ink`, `--muted`,
-  `--line`, `--panel`) — the whole page: header, navigation, headings, body text.
-  Taken from the Port Virtual Lab design system.
-- **Play Haulier** (`--h-lime`, `--h-navy`, `--h-teal`, `--h-teal-dark`) — carrier
-  components only: the hero band, service cards, the quote button. The five
-  `--b1…--b5` block colours are the logo's cargo squares and are decorative only.
-
-Rules worth keeping:
-
-- Lime is a **background** with navy text. Never lime text on white — it fails
-  contrast.
-- Primary buttons inside Haulier components use `--h-teal-dark` with white text,
-  the same as the old site's "Request a QUOTE".
-- One primary button per page.
-- Sora for headings, Inter for body and interface, Nunito 900 **only** for the
-  "Play Haulier" wordmark in the header.
-- Corners: 12px buttons, 20px cards, 28px large panels.
-
-### Images
-
-Put brand assets under `assets/brands/play-haulier/`. Export to WebP where you
-can. Every image needs real `alt` text.
-
-Still to bring over from the old Google Site: the truck-at-sunset hero, the
-Transport / Logistic / Distribution illustrations and the container photos. The
-container photos are credited to marineinsight.com, cnc-line.com and
-multitank.es — **those credits must travel with the images.**
-
-## What this site does not do
-
-It holds no data and asks for no PIN. The tools it links to do:
-
-- **Haulier Calculator** → the quote desk in
-  [pvl-cargoflow](https://github.com/portvirtuallab/pvl-cargoflow), which stores
-  quotations in a Google Sheet through Apps Script and checks the institution
-  PIN server-side.
-- **Simulation** → the CargoFlow lab itself.
-
-If a form is ever added here that has to save something, follow the house
-pattern of the other PVL tools: a Google Apps Script web app writing to a Google
-Sheet, with the `/exec` URL in a `config.js`, and the PIN checked in the script
-and never in the browser.
-
-## Pending content
-
-Two pages are placeholders, because the old site had nothing on them:
-
-- **Data & Reports**
-- **Quality / Sustainability**
-
-## Disclaimer
-
-Play Haulier exists only in the virtual world. It offers no real services and
-any resemblance to reality is purely coincidental. This site is part of a
-training programme based on simulated companies and operations; it has no
-commercial validity and implies no commitment on the part of the participating
-companies.
+Photos: [Unsplash](https://unsplash.com) (free licence). Map: Natural Earth
+(public domain). Container data: Hapag-Lloyd container specifications.
+Emission factors: ECTA–Cefic guidelines and the GLEC Framework.
