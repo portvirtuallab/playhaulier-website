@@ -526,7 +526,7 @@ footer a:hover{text-decoration:underline}
     </div>
   </div>
   <div class="wrap qmap">
-    <div class="qhead"><h3>Where we quote</h3><p>Hover or tap a highlighted country, then quote from there.</p><div class="lg"><span><i class="lq"></i>Country with tariff</span></div></div>
+    <div class="qhead"><h3>Where we quote</h3><p>Hover or tap a highlighted country to see its name.</p><div class="lg"><span><i class="lq"></i>Country with tariff</span></div></div>
     <div class="mapbox">
       <svg id="map" viewBox="0 0 1200 560" role="img" aria-label="Map of the 26 countries Play Haulier quotes">
         <rect width="1200" height="560" fill="#0d3f5a"/>
@@ -977,7 +977,7 @@ drawExt();show('rwait');
 const tip=$('mtip'),mbox=tip.parentElement;
 const setCountry=c=>{$('cc').value=c;choose();setMode(loose);document.getElementById('calculator').scrollIntoView({behavior:'smooth'})};
 const hi=c=>{for(const p of document.querySelectorAll('#map [data-c]'))p.classList.toggle('on',p.dataset.c===c)};
-const showTip=(c,x,y)=>{tip.hidden=false;tip.innerHTML=`<b>${c}</b><span>Container, 120 km, 1 unit: ${eur(distCost(120)*CF[c])}</span><button type="button" data-q="${c}">Quote from here →</button>`;const r=mbox.getBoundingClientRect();tip.style.left=Math.min(Math.max(x-r.left,90),r.width-90)+'px';tip.style.top=(y-r.top)+'px';hi(c)};
+const showTip=(c,x,y)=>{tip.hidden=false;tip.innerHTML=`<b>${c}</b>`;const r=mbox.getBoundingClientRect();tip.style.left=Math.min(Math.max(x-r.left,90),r.width-90)+'px';tip.style.top=(y-r.top)+'px';hi(c)};
 let tt;$('map').addEventListener('mousemove',e=>{const p=e.target.closest('[data-c]');clearTimeout(tt);if(p)showTip(p.dataset.c,e.clientX,e.clientY);else tt=setTimeout(()=>{if(!tip.matches(':hover')){tip.hidden=true;hi('')}},450)});
 $('map').addEventListener('click',e=>{const p=e.target.closest('[data-c]');if(p)showTip(p.dataset.c,e.clientX,e.clientY)});
 mbox.addEventListener('mouseleave',()=>{tip.hidden=true;hi('')});
